@@ -1,1 +1,1 @@
-* [Installation](install)
+* [Installation](Installation)
