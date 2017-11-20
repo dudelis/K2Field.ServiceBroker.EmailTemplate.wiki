@@ -1,5 +1,0 @@
-* [Home](Home)
-* [Service Instance Configuration](serviceinstance)
-* [Static Parameters Explained](staticparameters)
-* [Dynamic Parameters Explained](dynamicparameters)
-* [Limitations](Limitations)
