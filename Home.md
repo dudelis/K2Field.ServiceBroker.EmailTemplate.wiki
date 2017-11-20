@@ -8,12 +8,4 @@ In order to install the ServiceBroker and all other artifacts, you need to run t
    - ServiceInstance;
    - SmartObjects, some of which already contain data for testing;
    - Examples of Views and Forms, which can be used to configure EmailTemplates and Placeholders;
-   - Workflow, which sends Email to the Originator with a predefined template;
-
-## Configuration of the ServiceInstance
-
-## Examples of Dynamic Placeholders
-
-## Examples of Static Placeholders
-
-## How to use the test package.
+   - Workflow, which sends Email to the Originator with a predefined template.
