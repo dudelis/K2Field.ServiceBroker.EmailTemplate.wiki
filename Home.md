@@ -12,9 +12,9 @@ In order to install the ServiceBroker and all other artifacts, you need to run t
 
 ## Service Authentication
 Since the main idea of the Service Broker is to run the ADO.NET queries dynamically, the following Authentication Modes may be used with the Service Type:
-	• Impersonate
-	• ServiceAccount
-But you need to take into account, that all the SmartObjects, which will be subsequently called from dynamic ADO.NET queries, will use the authentication of their Service Instances.
+- Impersonate;
+- ServiceAccount;
+But you need to take into account, that all the SmartObjects, which will be subsequently called from dynamic ADO.NET queries, will use the authentication of their Service Instances. Moreover, the Smartobject, generated from this service instance will be called within the workflow, i.e. by the K2 Service Account.
 
 ## Configuration of the Service Instance
 After you ran the installer, you will have a pre-configured Service Instance, installed on your K2 Server. But you can configure the Service Instance manually. Below you can see the description of the Service Instance Configuration parameters:
