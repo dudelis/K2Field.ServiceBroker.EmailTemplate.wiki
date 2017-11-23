@@ -39,10 +39,15 @@ The SmartObject with Dynamic placeholders should contain at least 1 List method 
 - ReturnProperty (Text) - it contains the name of the property, which needs to be returned from Ado.Net query. The Ado.Net may return one item or a list of items with lots of properties. The ReturnProperty will specify, which value from the result of the Ado.Net query needs to be returned.
 ### Dynamic input parameters
 In most of the cases the workflow is associated with one or several items, that are being processed by it, i.e. a request, project, contract, document etc. To keep the reference, the workflow contains the Id of the specific item. When the workflow sends notifications, the users often want the email subjects and bodies to contain various attributes or other data, which are associated with the processed item (e.g. the project name, the request status, the approval type etc.). In order to be able to obtain these items and use them as placeholders in the workflow, you can create the following objects in the Placeholders SmartObject:
-
-**Placeholder**            **AdoNetQuery**                                       **ReturnProperty**
-- ProjectName    SELECT [Name] FROM ProjectSmo WHERE Id=$ProjectId$
-- 
+- **Placeholder**: ProjectName
+- **AdoNetQuery**: `SELECT [Name] FROM ProjectSmo WHERE Id=$pProjectId$`
+- **ReturnProperty**: Name
+The queries can be more complex:
+- **Placeholder**: RequestStatus
+- **AdoNetQuery**: `SELECT [Name] AS [RequestStatus] FROM StatusSmo LEFT JOIN RequestSmo ON RequestSmo.StatusId = StatusSmo.Id WHERE RequestSmo.Id = $pRequestId$`
+- **ReturnProperty**: RequestStatus
+The full list of supported Ado.Net queries can be found by this url [ADO Query Syntax](https://help.k2.com/onlinehelp/k2five/devref/5.0/default.htm#runtime/smoado/syntax/query.htm).
+If you look closely to the above-mentioned Ado.Net queries, you can notice, that all they use the so-called variables, or dynamic input IDs, i.e. $pProjectId$ and $pRequestId$. These input IDs should be specified in the **ADO.NET query placeholders, delimited with (;)** service configuration parameter as _pProjectId;pRequestId_. The ServiceBroker will split the string and turn it into the GetEmailTemplate input parameters. In the workflow you can map these input Ids to the DataFields or other Smo values, so that they are replaced with real values in the runtime and the Ado.Net queries are fulfilled for certain items.
 
 ## Limitations
 
