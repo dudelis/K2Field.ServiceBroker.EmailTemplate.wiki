@@ -25,11 +25,24 @@ After you ran the installer, you will have a pre-configured Service Instance, in
 - **SMO Return Property** - name of the property from the above-mentioned SMO, which contains the name of the property to be returned from ADO.NET query to replace the placeholder in the Email Template (e.g. _ReturnProperty_)
 - **Placeholder Wrapper Symbol** - the symbol(s), which will be used by the ServiceBroker to search and replace the placeholders in the ADO.NET queries and Email Templates (e.g. _$_. Email Subject: Dear $DestinationDisplayName$...);
 - **ADO.NET query placeholders, delimited with (;)** - a delimited string of placeholders, which can be used in the ADO.NET queries as input parameters (e.g. _pDestination;pProcInstId_ - SELECT [DisplayName] FROM URMService_User WHERE [FQN] = $pDestination$)
-- **Static Placeholders, delimited with (;)** - the names of the placeholders, which will not be associated with any ADO.NET queries, but will use the data, supplied from the Workflow. This can be such information as Worklist Item URL or name of some Worklfow Datafields (e.g. _WorkflowName;ActivityName;MainPageUrl_)
+- **Static Placeholders, delimited with (;)** - the names of the placeholders, which will not be associated with any ADO.NET queries, but will use the data, supplied from the Workflow. This can be such information as Worklist Item URL or Worklfow Datafields (e.g. _WorkflowName;ActivityName;MainPageUrl_)
 
 ## Static Parameters Explained
+When you need to send the values from the workflow into the Email Template processing SmartObject to replace the placeholders, you can use the **Static Placeholders, delimited with (;)**. When the Service Instance is configured, the delimited string of Static placeholders will be converted into input parameters of the **GetEmailTemplate** method. The examples of such values, which cannot be obtained from Ado.Net queries, are Worklist Item Link, some Environment Variables or DataFields.
 
-## Dynamic Parameters Explained
+## Dynamic Placeholders
+If you want to use dynamic placeholders in the workflow, you need to have a separate SmartObject, which can store the placeholders and the associated Ado.Net queries. Then from the workflow you can send certain input parameters, which will help the Ado.Net queries to return the data you need. Below you can find the description of the Placeholders SmartObject schema as well as the explanation how dynamic input parameters work.
+### Schema of the Placeholders SmartObject
+The SmartObject with Dynamic placeholders should contain at least 1 List method and the following properties:
+- Placeholder Property (Text) - Stores the names of the placeholders, which are used in the Email Template (e.g. _This is the Request #$RequestId$ of the customer $CustomerName$_).
+- AdoNetQuery (Memo) - Contains the Ado.Net queries, associated with the dynamic placeholders. The Service Broker will analyze the Email Template and for every placeholder, which is dynamic, the associated Ado.Net query will be called to get the real value.
+- ReturnProperty (Text) - it contains the name of the property, which needs to be returned from Ado.Net query. The Ado.Net may return one item or a list of items with lots of properties. The ReturnProperty will specify, which value from the result of the Ado.Net query needs to be returned.
+### Dynamic input parameters
+In most of the cases the workflow is associated with one or several items, that are being processed by it, i.e. a request, project, contract, document etc. To keep the reference, the workflow contains the Id of the specific item. When the workflow sends notifications, the users often want the email subjects and bodies to contain various attributes or other data, which are associated with the processed item (e.g. the project name, the request status, the approval type etc.). In order to be able to obtain these items and use them as placeholders in the workflow, you can create the following objects in the Placeholders SmartObject:
+
+**Placeholder**            **AdoNetQuery**                                       **ReturnProperty**
+- ProjectName    SELECT [Name] FROM ProjectSmo WHERE Id=$ProjectId$
+- 
 
 ## Limitations
 
