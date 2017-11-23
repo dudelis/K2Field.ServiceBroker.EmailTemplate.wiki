@@ -42,6 +42,7 @@ In most of the cases the workflow is associated with one or several items, that 
 - **Placeholder**: ProjectName
 - **AdoNetQuery**: `SELECT [Name] FROM ProjectSmo WHERE Id=$pProjectId$`
 - **ReturnProperty**: Name
+
 The queries can be more complex:
 - **Placeholder**: RequestStatus
 - **AdoNetQuery**: `SELECT [Name] AS [RequestStatus] FROM StatusSmo LEFT JOIN RequestSmo ON RequestSmo.StatusId = StatusSmo.Id WHERE RequestSmo.Id = $pRequestId$`
