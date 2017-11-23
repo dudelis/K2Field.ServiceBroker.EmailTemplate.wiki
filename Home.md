@@ -47,6 +47,7 @@ The queries can be more complex:
 - **Placeholder**: RequestStatus
 - **AdoNetQuery**: `SELECT [Name] AS [RequestStatus] FROM StatusSmo LEFT JOIN RequestSmo ON RequestSmo.StatusId = StatusSmo.Id WHERE RequestSmo.Id = $pRequestId$`
 - **ReturnProperty**: RequestStatus
+
 The full list of supported Ado.Net queries can be found by this url [ADO Query Syntax](https://help.k2.com/onlinehelp/k2five/devref/5.0/default.htm#runtime/smoado/syntax/query.htm).
 If you look closely to the above-mentioned Ado.Net queries, you can notice, that all they use the so-called variables, or dynamic input IDs, i.e. $pProjectId$ and $pRequestId$. These input IDs should be specified in the **ADO.NET query placeholders, delimited with (;)** service configuration parameter as _pProjectId;pRequestId_. The ServiceBroker will split the string and turn it into the GetEmailTemplate input parameters. In the workflow you can map these input Ids to the DataFields or other Smo values, so that they are replaced with real values in the runtime and the Ado.Net queries are fulfilled for certain items.
 
